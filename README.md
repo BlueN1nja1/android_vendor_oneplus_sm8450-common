@@ -3,3 +3,5 @@
 This repo exists to make development for the OnePlus 10 Pro more accessible.
 
 Original Tree belongs to pjgowtham respectively.
+
+Keep in mind that this is still a WIP...
