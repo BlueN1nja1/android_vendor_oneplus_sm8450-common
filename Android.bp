@@ -3596,7 +3596,6 @@ cc_prebuilt_library_shared {
                 "libutils",
                 "libdisplaydebug",
                 "libtinyxml2_1",
-                "libbase",
                 "libc++",
                 "libc",
                 "libm",
@@ -5615,13 +5614,13 @@ cc_prebuilt_library_shared {
                 "proprietary/vendor/lib64/libmcs.so",
             ],
             shared_libs: [
-                "libagm_oplus",
+                "libagm",
                 "libaudioroute",
-                "libar-acdb_oplus",
+                "libar-acdb",
                 "liblog",
                 "libcutils",
-                "libats_oplus",
-                "liblx-osal_oplus",
+                "libats",
+                "liblx-osal",
                 "libtinyalsa",
                 "libc++",
                 "libc",
@@ -5633,7 +5632,6 @@ cc_prebuilt_library_shared {
     compile_multilib: "64",
     prefer: true,
     soc_specific: true,
-    check_elf_files: false,
 }
 
 cc_prebuilt_library_shared {
@@ -7105,7 +7103,7 @@ cc_prebuilt_library_shared {
                 "libqc2audio_basecodec",
                 "libcodec2_vndk",
                 "libstagefright_foundation",
-                "libpalclient_oplus",
+                "libpalclient",
                 "libc++",
                 "libc",
                 "libm",
@@ -9264,7 +9262,7 @@ cc_prebuilt_library_shared {
             shared_libs: [
                 "liblog",
                 "libcutils",
-                "libar-pal_oplus",
+                "libar-pal",
                 "libc++",
                 "libc",
                 "libm",
@@ -18168,6 +18166,34 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libostatslog",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/libostatslog.so",
+            ],
+            shared_libs: [
+                "liblog",
+                "libcutils",
+                "libstatssocket",
+                "libstatspull",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libqcc",
     owner: "oneplus",
     strip: {
@@ -18603,121 +18629,6 @@ cc_prebuilt_library_shared {
     compile_multilib: "64",
     prefer: true,
     system_ext_specific: true,
-    allow_undefined_symbols: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libagm_oplus",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libagm.so",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-    check_elf_files: false,
-}
-
-cc_prebuilt_library_shared {
-    name: "libar-pal_oplus",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libar-pal.so",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-    check_elf_files: false,
-}
-
-cc_prebuilt_library_shared {
-    name: "libar-acdb_oplus",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libar-acdb.so",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-    check_elf_files: false,
-}
-
-cc_prebuilt_library_shared {
-    name: "liblx-osal_oplus",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libar-acdb.so",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-    check_elf_files: false,
-}
-
-cc_prebuilt_library_shared {
-    name: "libats_oplus",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libats.so",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-    check_elf_files: false,
-}
-
-cc_prebuilt_library_shared {
-    name: "libpalclient_oplus",
-    owner: "oneplus",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libpalclient.so",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-    check_elf_files: false,
 }
 
 cc_prebuilt_library_shared {
@@ -18834,7 +18745,6 @@ cc_prebuilt_library_shared {
     compile_multilib: "64",
     prefer: true,
     system_ext_specific: true,
-    allow_undefined_symbols: true,
 }
 
 cc_prebuilt_library_shared {
@@ -19017,6 +18927,84 @@ cc_prebuilt_library_shared {
                 "libwfduibcsrc",
                 "libwfdcommonutils",
                 "libwfdconfigutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.oplus.hardware.charger-V1-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/vendor.oplus.hardware.charger-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.oplus.hardware.displaypanelfeature-V1-ndk",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/vendor.oplus.hardware.displaypanelfeature-V1-ndk.so",
+            ],
+            shared_libs: [
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.oplus.hardware.displaypanelfeature@1.0",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/lib64/vendor.oplus.hardware.displaypanelfeature@1.0.so",
+            ],
+            shared_libs: [
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libcutils",
                 "libc++",
                 "libc",
                 "libm",
@@ -19532,6 +19520,38 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libGaiaClient_vnd",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/libGaiaClient_vnd.so",
+            ],
+            shared_libs: [
+                "vendor.oplus.hardware.olc2-V1-ndk_platform",
+                "liblog",
+                "libcutils",
+                "libutils",
+                "libjsoncpp",
+                "libhidlbase",
+                "libhidltransport",
+                "libbinder_ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libaiboost_qnn_sr",
     owner: "oneplus",
     strip: {
@@ -19883,6 +19903,36 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
+    name: "libosenseaidlhalclient",
+    owner: "oneplus",
+    strip: {
+        none: true,
+    },
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/odm/lib64/libosenseaidlhalclient.so",
+            ],
+            shared_libs: [
+                "vendor.oplus.hardware.osense.client-V1-ndk",
+                "libbase",
+                "libbinder_ndk",
+                "liblog",
+                "libutils",
+                "libcutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    prefer: true,
+    device_specific: true,
+}
+
+cc_prebuilt_library_shared {
     name: "libosie_process",
     owner: "oneplus",
     strip: {
@@ -20181,7 +20231,7 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.oplus.hardware.performance-V1-ndk_platform",
+    name: "vendor.oplus.hardware.charger-V6-ndk_platform",
     owner: "oneplus",
     strip: {
         none: true,
@@ -20189,7 +20239,7 @@ cc_prebuilt_library_shared {
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/odm/lib64/vendor.oplus.hardware.performance-V1-ndk_platform.so",
+                "proprietary/odm/lib64/vendor.oplus.hardware.charger-V6-ndk_platform.so",
             ],
             shared_libs: [
                 "libbinder_ndk",
@@ -20313,6 +20363,17 @@ android_app_import {
     name: "QtiTelephonyService",
     owner: "oneplus",
     apk: "proprietary/system_ext/app/QtiTelephonyService/QtiTelephonyService.apk",
+    certificate: "platform",
+    dex_preopt: {
+        enabled: false,
+    },
+    system_ext_specific: true,
+}
+
+android_app_import {
+    name: "SoterService",
+    owner: "oneplus",
+    apk: "proprietary/system_ext/app/SoterService/SoterService.apk",
     certificate: "platform",
     dex_preopt: {
         enabled: false,
@@ -20710,9 +20771,9 @@ prebuilt_etc_xml {
 }
 
 prebuilt_etc_xml {
-    name: "manifest_performance_aidl.xml",
+    name: "manifest_oplus_charger_aidl.xml",
     owner: "oneplus",
-    src: "proprietary/odm/etc/vintf/manifest/manifest_performance_aidl.xml",
+    src: "proprietary/odm/etc/vintf/manifest/manifest_oplus_charger_aidl.xml",
     filename_from_src: true,
     sub_dir: "vintf/manifest",
     device_specific: true,
@@ -21927,22 +21988,6 @@ cc_prebuilt_binary {
         none: true,
     },
     prefer: true,
-    soc_specific: true,
-}
-
-sh_binary {
-    name: "init.kernel.post_boot-cape",
-    owner: "oneplus",
-    src: "proprietary/vendor/bin/init.kernel.post_boot-cape.sh",
-    filename: "init.kernel.post_boot-cape.sh",
-    soc_specific: true,
-}
-
-sh_binary {
-    name: "init.kernel.post_boot-taro",
-    owner: "oneplus",
-    src: "proprietary/vendor/bin/init.kernel.post_boot-taro.sh",
-    filename: "init.kernel.post_boot-taro.sh",
     soc_specific: true,
 }
 
@@ -23479,6 +23524,50 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
+    name: "horae",
+    owner: "oneplus",
+    target: {
+        android_arm64: {
+            srcs: [
+                "proprietary/system_ext/bin/horae",
+            ],
+            shared_libs: [
+                "vendor.oplus.hardware.performance-V1-ndk",
+                "liblog",
+                "libcutils",
+                "libcrypto",
+                "libbinder",
+                "libutils",
+                "libhidlbase",
+                "libhidltransport",
+                "libhwbinder",
+                "libbase",
+                "libnl",
+                "android.hardware.health@1.0",
+                "android.hardware.health@2.0",
+                "libbinder_ndk",
+                "vendor.oplus.hardware.charger-V1-ndk",
+                "libprotobuf-cpp-lite",
+                "libostatslog",
+                "android.hardware.health-V1-ndk",
+                "vendor.oplus.hardware.displaypanelfeature@1.0",
+                "vendor.oplus.hardware.displaypanelfeature-V1-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    prefer: true,
+    system_ext_specific: true,
+}
+
+cc_prebuilt_binary {
     name: "qccsyshal@1.2-service",
     owner: "oneplus",
     target: {
@@ -23619,26 +23708,33 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "vendor-oplus-hardware-performance-V1-service",
+    name: "vendor.oplus.hardware.charger-V6-service",
     owner: "oneplus",
     target: {
         android_arm64: {
             srcs: [
-                "proprietary/odm/bin/hw/vendor-oplus-hardware-performance-V1-service",
+                "proprietary/odm/bin/hw/vendor.oplus.hardware.charger-V6-service",
             ],
             shared_libs: [
-                "libprocessgroup_shim",
                 "libbase_shim",
-                "vendor.oplus.hardware.performance-V1-ndk_platform",
-                "libbase",
                 "libcutils",
-                "liblog",
+                "libhidlbase",
                 "libbinder_ndk",
-                "libprocessgroup",
+                "liblog",
                 "libutils",
+                "libbase",
+                "libbinder",
+                "android.frameworks.sensorservice@1.0",
+                "android.hardware.sensors@1.0",
+                "libsensorndkbridge",
+                "libm",
+                "vendor.oplus.hardware.charger-V6-ndk_platform",
+                "vendor.oplus.hardware.osense.client-V1-ndk",
+                "libosenseaidlhalclient",
+                "libjsoncpp",
+                "libGaiaClient_vnd",
                 "libc++",
                 "libc",
-                "libm",
                 "libdl",
             ],
         },
